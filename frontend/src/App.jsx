@@ -18,7 +18,7 @@ function App() {
   const getNotes = async (id) => {
     if (!id) return;
     try {
-      const res = await axios.get(`http://localhost:5000/api/notes/${id}`);
+      const res = await axios.get(`https://notes-app-dnnz.onrender.com/api/notes/${id}`);
       setNotes(res.data);
     } catch (err) { console.log(err); }
   };
@@ -28,7 +28,7 @@ function App() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const url = isLogin ? 'http://localhost:5000/api/auth/login' : 'http://localhost:5000/api/auth/register';
+      const url = isLogin ? 'https://notes-app-dnnz.onrender.com/api/auth/login' : 'https://notes-app-dnnz.onrender.com/api/auth/register';
       const data = isLogin ? { email, password } : { name, email, password };
       const res = await axios.post(url, data);
       setMsg(res.data.message);
@@ -44,11 +44,11 @@ function App() {
     e.preventDefault();
     try {
       if (editId) {
-        await axios.put(`http://localhost:5000/api/notes/${editId}`, { title, text });
+        await axios.put(`https://notes-app-dnnz.onrender.com/api/notes/${editId}`, { title, text });
         setEditId(null);
         alert('Note Update Ho Gaya ✅');
       } else {
-        await axios.post('http://localhost:5000/api/notes', { title, text, userId });
+        await axios.post('https://notes-app-dnnz.onrender.com/api/notes', { title, text, userId });
         alert('Note Save Ho Gaya ✅');
       }
       setTitle(''); setText('');
@@ -64,7 +64,7 @@ function App() {
   };
 
   const deleteNote = async (id) => {
-    await axios.delete(`http://localhost:5000/api/notes/${id}`);
+    await axios.delete(`https://notes-app-dnnz.onrender.com/api/notes/${id}`);
     getNotes(userId);
   };
 
